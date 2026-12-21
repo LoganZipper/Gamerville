@@ -1,7 +1,7 @@
 // battle-service.ts
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-import { PlayingCard, Pigeon, UltraPigeon, GameState, HandContainer } from '../satchel';
+import { GenericCard, Pigeon, UltraPigeon, GameState, HandContainer } from '../satchel';
 import { PigeonDestination } from '../enum';
 
 @Injectable({
@@ -18,11 +18,11 @@ export class BattleService {
     this.reset$.next();
   }
 
-  public sendCardToPlayer(card: PlayingCard): void {
+  public sendCardToPlayer(card: GenericCard): void {
     this.carrierPigeon$.next(new Pigeon(card, PigeonDestination.POV));
   }
 
-  public sendCardToBattlefield(card: PlayingCard, id?: number): void {
+  public sendCardToBattlefield(card: GenericCard, id?: number): void {
     this.carrierPigeon$.next(new Pigeon(card, PigeonDestination.Battlefield, id));
   }
 

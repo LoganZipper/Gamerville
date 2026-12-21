@@ -59,9 +59,9 @@ export class Header {
     }  
   }
 
-  private isUserInititialized(): boolean {
-    this.id = sessionStorage.getItem('UID') ?? DEFAULT_USER;
-    console.log(`Session returned ID is: ${this.id}`)
-    return this.id !== DEFAULT_USER;
-  }
+  // private isUserInititialized(): boolean {
+  //   this.id = sessionStorage.getItem('UID') ?? DEFAULT_USER;
+  //   console.log(`Session returned ID is: ${this.id}`)
+  //   return this.id !== DEFAULT_USER;
+  // }
 }

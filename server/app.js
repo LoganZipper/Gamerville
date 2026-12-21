@@ -10,6 +10,7 @@
 // Very basic
 const User = require('./functions/user');
 const Game = require('./functions/game');
+const MonopolyDeal = require('./functions/monoDeal')
 const express = require('express');
 const app = express();
 const http = require('http').Server(app);
@@ -27,24 +28,10 @@ app.use(express.json());
 
 const users = new Map();
 
-// Suits = ['♡', '♢', '♧', '♤'];
-
-// class Card {
-//   rank
-//   suit
-// }
-
-// var cards = [
-//   {rank: 'A', suit: '♤'},
-//   {rank: '2', suit: '♤'},
-//   {rank: '3', suit: '♤'},
-//   {rank: '4', suit: '♤'},
-//   {rank: '5', suit: '♤'},
-// ]
-
 
 //TODO: make enum
 io.on('connection', (socket) => {
+  // Handshake + Id Assignment
   socket.on('init', (UID) => {
     if(!Game.getPlayerExists(UID))
       socket.emit('generate', User.generateID());
@@ -69,6 +56,13 @@ io.on('connection', (socket) => {
     socket.emit('gameData', Array.from(Game.resumeTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand })));
   });
 
+  socket.on('initMonoDealGame', (playerIDs) => {
+      console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
+      const gamedata = Array.from(MonopolyDeal.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand }))
+      
+      socket.emit('gameData', gamedata)
+    });
+
   // Universal Draw Card Call
   // socket.on('drawCard', (playerID) => {
   //   const gameData = Game.drawCard(playerID);
@@ -76,7 +70,7 @@ io.on('connection', (socket) => {
   // });
 
   socket.on('getCurrentPlayer', (playerIDs) => {
-    const currentPlayer = Game.getCurrentPlayer(playerIDs);
+    const currentPlayer = Game.getCurrentPlayer();
     socket.emit('currentPlayer', currentPlayer);
   });
 

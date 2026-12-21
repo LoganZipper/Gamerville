@@ -12,7 +12,7 @@ export const routes: Routes = [
     { path: 'cribbage', loadComponent: () => import('./_Games/cribbage/cribbage').then(m => m.Cribbage) },
     { path: 'euchre', redirectTo: 'home', pathMatch: 'prefix' },
     { path: 'experiment', loadComponent: () => import('./_Games/test-game/test-game').then(m => m.TestGameComponent)},
-    { path: 'deal', redirectTo: 'home', pathMatch: 'prefix' },
+    { path: 'deal', loadComponent: () => import('./_Games/monopoly-deal/monopoly-deal').then(m => m.MonopolyDeal) },
     { path: '*', redirectTo: 'home', pathMatch: 'full' },
     // { path: 'cribbage', loadComponent: () => import('./main/main').then(m => m.MainComponent) },
     // { path: 'euchre', loadComponent: () => import('./main/main').then(m => m.MainComponent) },

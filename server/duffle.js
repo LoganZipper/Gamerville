@@ -22,6 +22,20 @@ export class PlayingCard {
   }
 }
 
+export class MonoDealCard extends PlayingCard {
+  description;
+  gameType;
+
+  constructor(suit, rank, bankValue, icon, description, id) {
+      super(suit, rank, id);
+      this.suit = suit;
+      this.rank = rank;
+      this.value = bankValue;
+      this.icon = icon;
+      this.description = description;
+  }
+}
+
 
 
 // //    ╭────────────────╮

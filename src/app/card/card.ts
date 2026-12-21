@@ -1,12 +1,14 @@
 import { AnimationStation } from '../_Services/animation-station';
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PlayingCard as GenericCard } from '../satchel';
+import { GenericCard } from '../satchel';
 import { CardFace } from "../card-face/card-face";
+import { GameType } from '../enum';
+import { MonopolyDealCardFace } from '../monopoly-deal-card-face/monopoly-deal-card-face';
 
 @Component({
   selector: 'app-card',
-  imports: [CommonModule, CardFace],
+  imports: [CommonModule, CardFace, MonopolyDealCardFace],
   templateUrl: './card.html',
   styleUrl: './card.scss'
 })
@@ -23,6 +25,10 @@ export class Card {
   @Input() positionInfo!: { i: number, c: number };
   @Input() isPlayer: boolean = false;
 
+  @Input() gameType!: GameType;
+
+  public Standard = GameType.Standard;
+  public MonopolyDeal = GameType.MonopolyDeal;
 
 
   //    ╭────────────────╮

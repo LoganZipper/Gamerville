@@ -1,8 +1,8 @@
-import { PlayerType } from './../enum';
+import { GameType, PlayerType } from './../enum';
 import { BattleService } from '../_Services/battle-service';
 import { AnimationStation } from '../_Services/animation-station';
 import { Component, Input } from '@angular/core';
-import { PlayingCard, Pigeon, UltraPigeon, HandContainer } from '../satchel';
+import { GenericCard, Pigeon, UltraPigeon, HandContainer } from '../satchel';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Card } from "../card/card";
@@ -17,6 +17,7 @@ import { GameService } from '../_Services/game-service';
 export class Hand {
 @Input() playerType: PlayerType = PlayerType.Opponent;
 @Input() gameHand!: HandContainer;
+@Input() gameType!: GameType;
 
 
 //    ╭───────────────╮
@@ -93,7 +94,7 @@ public PlayerType = PlayerType;
 //    │  Visual Setup  │
 //    ╰────────────────╯
 
-  public applyStyles(htmlCard: HTMLElement, card: PlayingCard, idx: number, count: number): object {
+  public applyStyles(htmlCard: HTMLElement, card: GenericCard, idx: number, count: number): object {
   // Do the nasty
     this.animationStation.applyCardHoverHighlight(htmlCard, card)
 
@@ -108,15 +109,20 @@ public PlayerType = PlayerType;
 //    │  Event Listeners  │
 //    ╰───────────────────╯
 
-  public selectCard(playingCard: PlayingCard): void {
+  public selectCard(card: GenericCard): void {
     // Service gets the card from the hand
     //   and adds it to the battlefield
-    this.battleService.sendCardToBattlefield(playingCard);
+    this.battleService.sendCardToBattlefield(card);
 
 
     // Current Hand remove card
     // TODO: Use a service to remove the card from the hand
-    this.ui_hand = this.ui_hand.filter(c => c.gameCard.id !== playingCard.id);
+    this.ui_hand = this.ui_hand.filter(c => c.gameCard.id !== card.id);
+  }
+
+
+  public trackByCardId(_index: number, card: GenericCard): number {
+    return card.id;
   }
 
 }

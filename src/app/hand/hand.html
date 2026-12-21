@@ -1,8 +1,9 @@
-<div class="hand" [id]="playerType === PlayerType.POV ? 'pov' : 'opponent'">
+<div class="hand" [id]="playerType === PlayerType.POV ? PlayerType.POV : PlayerType.Opponent">
     <app-card
     *ngFor="let card of ui_hand; let i = index; let c = count"
     [uiCard]="card"
     [gameCard]="card.gameCard"
+    [gameType]="gameType"
     [positionInfo]="{i,c}"
     [isPlayer]="playerType === PlayerType.POV"
     (click)="playerType === PlayerType.POV && selectCard(card.gameCard)"></app-card>

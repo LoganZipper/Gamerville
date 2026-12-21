@@ -1,0 +1,22 @@
+<div class="monopolyDeal">
+  <div id="opponent">
+    <app-hand
+      #oppRef
+      *ngIf="oppHand"
+      [playerType]="oppType"
+      [gameHand]="oppHand"></app-hand>
+  </div>
+
+  <div id="player">
+    <app-battlefield [gameType]="gameType"></app-battlefield>
+    <app-hand
+      #povRef
+      *ngIf="povHand"
+      [playerType]="povType"
+      [gameHand]="povHand"
+      [gameType]="gameType"></app-hand>
+  </div>
+</div>
+
+  <app-modal [isOpen]="isOpen" [content]="modalContent" (click)="initializeGame()">
+  </app-modal>

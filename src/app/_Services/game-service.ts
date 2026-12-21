@@ -1,4 +1,4 @@
-import { _INIT_, _GAME_DATA_, _INIT_TEST_GAME_, _RESUME_TEST_GAME_, GamePigeon, HandContainer, ManPigeon } from '../satchel';
+import { _INIT_, _GAME_DATA_, _INIT_TEST_GAME_, _RESUME_TEST_GAME_, GamePigeon, HandContainer, ManPigeon, _INIT_MONO_DEAL_GAME_, _RESUME_MONO_DEAL_GAME_ } from '../satchel';
 import { Injectable } from '@angular/core';
 import { Game } from '../enum';
 import { Subject } from 'rxjs';
@@ -60,10 +60,32 @@ export class GameService {
   public resumeTestGame(): void {
     this.isGameOngoing = true;
     this.setGame(Game.Cribbage);
-
+    
     this.uid = this.lobbyService.getPovID();
     this.playerIDs = [this.uid, this.oid];
     this.socket.emit(_RESUME_TEST_GAME_, this.playerIDs);
+  }
+
+  public initMonoDealGame(): void {
+    console.log('initMonoDealGame');
+    this.lobbyService.lobbyPigeon$.subscribe((isGangweed) => {
+      this.isGameOngoing = true;
+      this.setGame(Game.MonoDeal);
+
+      this.uid = isGangweed;
+      this.playerIDs = [this.uid, this.oid];
+      this.socket.emit(_INIT_MONO_DEAL_GAME_, this.playerIDs);
+    })
+  }
+
+  public resumeMonoDealGame(): void {
+    console.log('resumeMonoDealGame');
+    this.isGameOngoing = true;
+    this.setGame(Game.MonoDeal);
+    
+    this.uid = this.lobbyService.getPovID();
+    this.playerIDs = [this.uid, this.oid];
+    this.socket.emit(_RESUME_MONO_DEAL_GAME_, this.playerIDs);
   }
 
   // This method is bad but I'm an idiot

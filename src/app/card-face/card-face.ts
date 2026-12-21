@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { GenericCard, PlayingCard } from '../satchel';
+import { GenericCard } from '../satchel';
 
 @Component({
   selector: 'app-card-face',
@@ -9,7 +9,7 @@ import { GenericCard, PlayingCard } from '../satchel';
 })
 export class CardFace {
 
-  @Input() gameCard!: PlayingCard;
+  @Input() gameCard!: GenericCard;
 
 
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DeckType, Game } from '../enum';
-import { PlayingCard, HandContainer, Suits, Ranks } from '../satchel';
+import { PlayingCard, HandContainer, Suits, Ranks, GenericCard } from '../satchel';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ export class DeckService {
 
   public selectedGame: Game = Game.Home; // Default game type
   public selectedDeck: DeckType = DeckType.Standard; // Default deck type
-  public commonDeck: PlayingCard[] = []; // The deck that is shared among players
+  public commonDeck: GenericCard[] = []; // The deck that is shared among players
 
 
   //    ╭────────────────────╮
@@ -99,7 +99,7 @@ export class DeckService {
    * Shuffles the deck of cards using the Fisher-Yates algorithm.
    * @param deck The array of Card objects to shuffle.
    */
-  private shuffleDeck(deck: PlayingCard[]): void {
+  private shuffleDeck(deck: GenericCard[]): void {
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];

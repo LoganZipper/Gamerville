@@ -9,7 +9,7 @@ import { DeckService } from '../../_Services/deck-service';
 import { AnimationStation } from '../../_Services/animation-station';
 import { Subscription } from 'rxjs';
 import { GameState, HandContainer, PlayingCard } from '../../satchel';
-import { Action_Cribbage, Game, PigeonDestination, PlayerType } from '../../enum';
+import { Action_Cribbage, Game, GameType, PigeonDestination, PlayerType } from '../../enum';
 import { CribbageScoreboard } from "../../cribbage-scoreboard/cribbage-scoreboard";
 import { Submit } from "../../utilities/submit/submit";
 import { Modal } from '../../utilities/modal/modal';
@@ -65,6 +65,8 @@ constructor(
   public isOpen: boolean = false;
   public modalContent: string = "Start/Resume Game";
   public whoTheFckIAm: string = "Send Cards";
+
+  public gameType = GameType.Standard;
 
 
   // Battlefield Entities

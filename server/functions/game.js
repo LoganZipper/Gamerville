@@ -27,24 +27,8 @@ nextTurn = function() {
     currentPlayerIndex = (currentPlayerIndex + 1) % playerIDs.length;
 }
 
-// drawCard - Where drawing card ends current turn
-// drawCard = function(playerID) {
-//     const playerHand = mappedHands.get(playerID);
-//     if (playerHand) {
-//         const card = playerHand.drawCard();
-//         nextTurn();
-//         return card;
-//     }
-//     return null;
-// }
-
-
-getCurrentPlayer = function(playerIDs) {
-    console.log('Current Player Index:', currentPlayerIndex);
-    console.log('Player IDs:', playerIDs);
-    // return (this.playerIDs && this.playerIDs[currentPlayerIndex]) ? this.playerIDs[currentPlayerIndex] : '0000';
+getCurrentPlayer = function() {
     return (IDs && IDs[currentPlayerIndex]) ? IDs[currentPlayerIndex] : '0000';
-    
 }
 
 getPlayerExists = function(UID) {

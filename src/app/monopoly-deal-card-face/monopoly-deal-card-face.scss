@@ -1,0 +1,53 @@
+:host {
+    white-space: pre-line;
+}
+
+* {
+  text-shadow: 1px 1px #000;
+}
+
+span {
+    font-size: 0.6rem;
+    position: absolute;
+    // color: goldenrod;
+
+    // Circle Highlight
+    // background-color: rgba(0, 0, 0, 0.5);
+    // border-radius: 0.2rem;
+    // border: 1px solid white;
+    // padding: 0.1rem;
+}
+
+span:first-child {
+    top: 0;
+    left: 0.25rem;
+}
+
+span:last-child {
+    bottom: 0;
+    right: 0.25rem;
+}
+
+.md-main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+
+    color: whitesmoke;
+}
+
+.title {
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+
+.description {
+    font-size: 0.6rem;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+

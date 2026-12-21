@@ -1,7 +1,8 @@
 // Stephen's Bag of Holding
 //   ft. a deck of many things
 
-import { Game, PigeonDestination } from "./enum";
+import { IconProp } from "@fortawesome/fontawesome-svg-core";
+import { Game, GameType, PigeonDestination } from "./enum";
 
 
 //    ╭───────────────╮
@@ -28,7 +29,9 @@ export const DEFAULT_USER = ''
 export const _GENERATE_ = 'generate';
 export const _GAME_DATA_ = 'gameData';
 export const _INIT_TEST_GAME_ = 'initTestGame';
+export const _INIT_MONO_DEAL_GAME_ = 'initMonoDealGame';
 export const _RESUME_TEST_GAME_ = 'resumeTestGame';
+export const _RESUME_MONO_DEAL_GAME_ = 'resumeMonoDealGame';
 export const _INIT_ = 'init';
 
 
@@ -43,8 +46,14 @@ export const THIS_IS_A_COMMENT = false;
 
 let playingCardIdCounter = 1;
 
-export class GenericCard {
+export abstract class GenericCard {
   id: number;
+  value: number = this.getDefaultValue();
+  abstract suit: string;
+  abstract rank: string;
+  abstract icon: IconProp | undefined;
+  abstract description: string;
+  abstract gameType: GameType;
 
   constructor(id?: number) {
     if (id !== undefined) {
@@ -53,13 +62,35 @@ export class GenericCard {
       this.id = playingCardIdCounter++;
     }
   }
+
+  getDefaultValue(): number {
+    return this.value || 0; // Default value is 0 if not set
+  }
+
+  getRank(): string {
+    return this.rank;
+  }
+
+  getSuit(): string {
+    return this.suit;
+  }
+
+  getDescription(): string {
+    return this.description;
+  }
+
+  getIcon(): IconProp | undefined {
+    return this.icon;
+  }
 }
 
 
 export class PlayingCard extends GenericCard {
-  suit!: string;
-  rank!: string;
-  value!: number; // Drives game-specific logic
+  suit: string;
+  rank: string;
+  icon: IconProp | undefined = undefined;
+  description: string = 'A standard playing card';
+  gameType: GameType = GameType.Standard;
 
   constructor(suit: string, rank: string);
   constructor(suit: string, rank: string, id: number);
@@ -67,13 +98,30 @@ export class PlayingCard extends GenericCard {
     super(id);
     this.suit = suit;
     this.rank = rank;
-    this.value = value !== undefined ? value : this.getDefaultValue(rank);
+    this.value = value !== undefined ? value : this.getDefaultValue();
   }
 
-  private getDefaultValue(rank: string): number {
-    const rankIndex = Ranks.indexOf(rank);
+  override getDefaultValue(): number {
+    const rankIndex = Ranks.indexOf(this.rank);
     return rankIndex !== -1 ? rankIndex + 2 : 0;
   }
+}
+
+export class MonoDealCard extends GenericCard {
+    suit: string;
+    rank: string;
+    icon: IconProp | undefined;
+    description: string;
+    gameType: GameType = GameType.MonopolyDeal;
+
+    constructor(suit: string, rank: string, bankValue: number, icon: IconProp | undefined, description: string, id?: number) {
+        super(id);
+        this.suit = suit;
+        this.rank = rank;
+        this.value = bankValue;
+        this.icon = icon;
+        this.description = description;
+    }
 }
 
 
@@ -113,11 +161,11 @@ export class CribbageGamestate extends GameState {
 
 
 export class Pigeon {
-    card!: PlayingCard;
+    card!: GenericCard;
     destination!: PigeonDestination;
     id?: number; // Optional ID for card tracking
 
-    constructor(card: PlayingCard, destination: PigeonDestination, id?: number) {
+    constructor(card: GenericCard, destination: PigeonDestination, id?: number) {
         this.card = card;
         this.destination = destination;
         this.id = id;
@@ -125,10 +173,10 @@ export class Pigeon {
 }
 
 export class UltraPigeon {
-    cards!: PlayingCard[];
+    cards!: GenericCard[];
     destination!: PigeonDestination;
 
-    constructor(cards: PlayingCard[], destination: PigeonDestination) {
+    constructor(cards: GenericCard[], destination: PigeonDestination) {
         this.cards = cards;
         this.destination = destination;
     }
@@ -175,9 +223,9 @@ export class LobbyPigeon {
 
 export class HandContainer { // extends TheTrueHand
 
-    public cards: PlayingCard[] = []; // The cards in the hand
+    public cards: GenericCard[] = []; // The cards in the hand
 
-    constructor(initialCards: PlayingCard[] = []) {
+    constructor(initialCards: GenericCard[] = []) {
         this.cards = initialCards;
     }
 
@@ -185,11 +233,11 @@ export class HandContainer { // extends TheTrueHand
 //    │  Hand Management   │
 //    ╰────────────────────╯
 
-    public addCard(card: PlayingCard): void {
+    public addCard(card: GenericCard): void {
         this.cards.push(card);
     }
 
-    public removeCard(card: PlayingCard): void {
+    public removeCard(card: GenericCard): void {
         this.cards = this.cards.filter(c => c !== card);
     }
 }

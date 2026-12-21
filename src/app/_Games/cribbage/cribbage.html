@@ -10,18 +10,20 @@
       #oppRef
       *ngIf="oppHand"
       [playerType]="oppType"
-      [gameHand]="oppHand"></app-hand>
+      [gameHand]="oppHand"
+      [gameType]="gameType"></app-hand>
   </div>
 
   <app-cribbage-scoreboard></app-cribbage-scoreboard>
   <div id="player">
     <!-- <app-submit [ngClass]="isSubmittable()"></app-submit> -->
-    <app-battlefield></app-battlefield>
+    <app-battlefield [gameType]="gameType"></app-battlefield>
     <app-hand
       #povRef
       *ngIf="povHand"
       [playerType]="povType"
-      [gameHand]="povHand"></app-hand>
+      [gameHand]="povHand"
+      [gameType]="gameType"></app-hand>
   </div>
 </div>
 

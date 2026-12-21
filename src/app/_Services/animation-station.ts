@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { PlayingCard } from '../satchel';
+import { GenericCard } from '../satchel';
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +21,7 @@ export class AnimationStation {
 //    ╰───────────────────╯
 
 
-  public getSuitHighlight(card: PlayingCard): string {
+  public getSuitHighlight(card: GenericCard): string {
     switch(card?.suit) {
       case '♡' :
         return this.color_heart
@@ -43,7 +43,7 @@ export class AnimationStation {
 
 
   // Change card styles on hover by setting event listeners
-  public applyCardHoverHighlight(htmlCard: HTMLElement, card: PlayingCard): void {
+  public applyCardHoverHighlight(htmlCard: HTMLElement, card: GenericCard): void {
     // Set background color based on suit
     htmlCard.addEventListener('mouseenter', () => {
       htmlCard.style.setProperty('background-color', this.getSuitHighlight(card));
