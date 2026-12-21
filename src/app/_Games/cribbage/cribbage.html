@@ -4,12 +4,12 @@
             selecting cards as well as simply hovering over them.
      It doesn't need to look good. It just needs to be serviceable. -->
      
-     @if (isOpen) {
 <div class="cribbage">
   <div id="opponent">
     <app-hand
       #oppRef
-      [playerType]="oppType"></app-hand>
+      [playerType]="oppType"
+      [gameHand]="oppHand"></app-hand>
   </div>
 
   <app-cribbage-scoreboard></app-cribbage-scoreboard>
@@ -18,12 +18,20 @@
     <app-battlefield></app-battlefield>
     <app-hand
       #povRef
-      [playerType]="povType"></app-hand>
+      [playerType]="povType"
+      [gameHand]="povHand"></app-hand>
   </div>
 </div>
 
-  <app-modal [isOpen]="isOpen" [content]="modalContent" (click)="isOpen=false">
+<!-- <button (click)="gofuckme()">Start/Resume Game</button> -->
+<!-- <button (click)="sendCards()">goddamn</button> -->
+
+
+  <app-modal [isOpen]="isOpen" [content]="modalContent" (click)="gofuckme()">
   </app-modal>
-}
-  <app-modal [isOpen]="isOpen" [content]="whoTheFckIAm" (click)="isOpen=false">
+
+  <app-modal [isOpen]="isOpen" [content]="whoTheFckIAm" (click)="sendCards()">
   </app-modal>
+
+  <!-- <app-modal [isOpen]="isOpen" [content]="test" (click)="isOpen=!isOpen">
+  </app-modal> -->

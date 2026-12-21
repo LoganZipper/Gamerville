@@ -1,6 +1,7 @@
-
-<div class="modal">
-    <div class="content">
-        <h2>{{content}}</h2>
+<!-- @if (isOpen) { -->
+    <div class="modal" (click)="click.emit()">
+        <div class="content">
+            <h2>{{content}}</h2>
+        </div>
     </div>
-</div>
+<!-- } -->

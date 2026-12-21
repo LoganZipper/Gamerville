@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 $dark-background: #151515;
-$smoky-text: #b0bec5;
+$smoky-text: #d6dcdf;
 
 $green-velvet: #2e7d32;
 $fog-interlace: #a5d6a7;
@@ -557,4 +557,8 @@ footer p {
 
 .invisible {
     opacity: 0;
+}
+
+.pointer {
+    cursor: pointer;
 }

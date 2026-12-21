@@ -1,10 +1,10 @@
-import { PlayerType } from './../enum';
+import { GameType, PlayerType } from './../enum';
 import { BattleService } from '../_Services/battle-service';
 import { AnimationStation } from '../_Services/animation-station';
-import { ChangeDetectorRef, Component, input, Input } from '@angular/core';
-import { PlayingCard, Pigeon, UltraPigeon, HandContainer } from '../satchel';
+import { Component, Input, SimpleChanges } from '@angular/core';
+import { PlayingCard, HandContainer, GenericCard } from '../satchel';
 import { CommonModule } from '@angular/common';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { Card } from "../card/card";
 
 @Component({
@@ -16,6 +16,7 @@ import { Card } from "../card/card";
 export class Hand {
 @Input() playerType: PlayerType = PlayerType.Opponent;
 @Input() gameHand!: HandContainer;
+@Input() gameType!: GameType;
 
 
 //    ╭───────────────╮
@@ -23,7 +24,7 @@ export class Hand {
 //    ╰───────────────╯
 
 public pigeonMan: Subscription = new Subscription();
-public ui_hand: Card[] = []; // The hand of cards to be displayed in the UI
+public ui_hand: GenericCard[] = []; // The hand of cards to be displayed in the UI
 
 public PlayerType = PlayerType;
 
@@ -39,33 +40,41 @@ public PlayerType = PlayerType;
       
     }
 
+    /*
 
+    // TODO: Fix this fucking monstrosity
   ngOnInit() {
+  // test() {
+  
     console.log("Hand component initialized for player type: ", this.playerType);
+    // this.syncHandFromInput();
     const subscriptions = [
       // First subscription: Gets the initial hand of cards
       this.battleService.ultraPigeon$.subscribe((pigeon: UltraPigeon) => {
       if (pigeon.destination.toString() == this.playerType) {
-        this.ui_hand.push(...pigeon.cards.map(card => {
-        const newCard = new Card(this.animationStation);
-        newCard.gameCard = card;
-        return newCard;
-        }));
+        this.ui_hand = [...this.ui_hand, ...pigeon.cards];
         console.log("Hand after receiving UltraPigeon: ", this.ui_hand);
       }
       }),
       // Second subscription: Gets cards returned from battlefield
       this.battleService.carrierPigeon$.subscribe((pigeon: Pigeon) => {
       if (pigeon.destination.toString() == this.playerType) {
-        const newCard = new Card(this.animationStation);
-        newCard.gameCard = pigeon.card;
-        this.ui_hand.push(newCard);
+        this.ui_hand = [...this.ui_hand, pigeon.card];
       }
       })
     ];
 
-    subscriptions.forEach(sub => this.pigeonMan.add(sub));
+    // subscriptions.forEach(sub => this.pigeonMan.add(sub));
   }
+    
+  */
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['gameHand']) {
+      this.syncHandFromInput();
+    }
+  }
+    
 
 //   ngOnChanges() {
 //   if (this.gameHand) {
@@ -82,7 +91,7 @@ public PlayerType = PlayerType;
 //    │  Visual Setup  │
 //    ╰────────────────╯
 
-  public applyStyles(htmlCard: HTMLElement, card: PlayingCard, idx: number, count: number): object {
+  public applyStyles(htmlCard: HTMLElement, card: GenericCard, idx: number, count: number): object {
   // Do the nasty
     this.animationStation.applyCardHoverHighlight(htmlCard, card)
 
@@ -97,7 +106,7 @@ public PlayerType = PlayerType;
 //    │  Event Listeners  │
 //    ╰───────────────────╯
 
-  public selectCard(playingCard: PlayingCard): void {
+  public selectCard(playingCard: GenericCard): void {
     // Service gets the card from the hand
     //   and adds it to the battlefield
     this.battleService.sendCardToBattlefield(playingCard);
@@ -105,7 +114,20 @@ public PlayerType = PlayerType;
 
     // Current Hand remove card
     // TODO: Use a service to remove the card from the hand
-    this.ui_hand = this.ui_hand.filter(c => c.gameCard.id !== playingCard.id);
+    this.ui_hand = this.ui_hand.filter(c => c.id !== playingCard.id);
+    this.gameHand.cards = this.gameHand.cards.filter(card => card.id !== playingCard.id);
+  }
+
+  private syncHandFromInput(): void {
+    if (!this.gameHand) {
+      return;
+    }
+
+    this.ui_hand = [...this.gameHand.cards];
+  }
+
+  public trackByCardId(_index: number, card: GenericCard): number {
+    return card.id;
   }
 
 }

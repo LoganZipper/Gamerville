@@ -10,6 +10,7 @@
 // Very basic
 const User = require('./functions/user');
 const Game = require('./functions/game');
+const MonopolyDeal = require('./functions/monoDeal')
 const express = require('express');
 const app = express();
 const http = require('http').Server(app);
@@ -25,33 +26,44 @@ const portNum = 3000;
 app.use(cors());
 app.use(express.json());
 
-const users = new Map();
+const connectedPlayers = new Map();
+const knownPlayerIDs = new Set(['0000']);
 
-// Suits = ['♡', '♢', '♧', '♤'];
-
-// class Card {
-//   rank
-//   suit
-// }
-
-// var cards = [
-//   {rank: 'A', suit: '♤'},
-//   {rank: '2', suit: '♤'},
-//   {rank: '3', suit: '♤'},
-//   {rank: '4', suit: '♤'},
-//   {rank: '5', suit: '♤'},
-// ]
+function isPlayerExisting(playerID) {
+  return typeof playerID === 'string' && playerID !== '0000' && knownPlayerIDs.has(playerID);
+}
 
 
 //TODO: make enum
 io.on('connection', (socket) => {
-  socket.emit('generate', User.generateID());
-  
+  socket.on('handshake', (playerID) => {
+    console.log('handshake received from client with playerID:', playerID);
+    const acceptedPlayerID = isPlayerExisting(playerID) ? playerID : User.generateID();
+
+    if (!isPlayerExisting(playerID)) {
+      knownPlayerIDs.add(acceptedPlayerID);
+      connectedPlayers.set(socket.id, acceptedPlayerID);
+    }
+
+    socket.emit('generate', acceptedPlayerID);
+    console.log('--returned playerID:', acceptedPlayerID);
+    console.log('DEBUG: Current connected players map:', Array.from(connectedPlayers.entries()));
+  });
 
   socket.on('initTestGame', (playerIDs) => {
-    // socket.emit('gameData', Game.newTestGame(playerIDs));
-    users.set(socket.id, playerIDs);
-    socket.emit('gameData', Array.from(Game.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand })));
+    console.log('DEBUG: initTestGame called with playerIDs:', playerIDs);
+
+    console.log('DEBUG: Current connected players map:', Array.from(connectedPlayers.entries()));
+    
+    if (isPlayerExisting(playerIDs[0]) && Game.isGameExisting(playerIDs))
+      socket.emit('gameData', Array.from(Game.resumeExistingGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand })));
+    else
+      socket.emit('gameData', Array.from(Game.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand })));
+  });
+
+  socket.on('initMonoDealGame', (playerIDs) => {
+    console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
+    socket.emit('gamedata', MonopolyDeal.newTestGame(playerIDs))
   });
 
   // Universal Draw Card Call
@@ -66,9 +78,9 @@ io.on('connection', (socket) => {
   });
 
   socket.on('disconnect', () => {
-    console.log('client disconnected');
-    users.delete(socket.id);
-  });
+      console.log('client disconnected');
+      // connectedPlayers.delete(socket.id);
+    });
 });
 
 

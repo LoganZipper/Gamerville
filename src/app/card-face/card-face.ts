@@ -8,8 +8,5 @@ import { GenericCard, PlayingCard } from '../satchel';
   styleUrl: './card-face.scss'
 })
 export class CardFace {
-
   @Input() gameCard!: PlayingCard;
-
-
 }

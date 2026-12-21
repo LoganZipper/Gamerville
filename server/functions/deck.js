@@ -12,7 +12,6 @@
   const EuchreRanks = ['9', '10', 'J', 'Q', 'K', 'A'];
   const SpitzerRanks = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 
-  const deck = [];
 
 
   //    ╭────────────────────╮
@@ -29,7 +28,7 @@
       case Euchre:
         return createEuchreDeck();
       case Spitzer:
-        return createSpitzerDeck();
+        return createMonopolyDealDeck();
       case Experimental:
       default:
         return createFullDeck();
@@ -139,6 +138,7 @@
   |* Deals cards
   |**/
   function prepareNewSimpleGame() {
+    const deck = [];
     deck.push(...generateDeck());
     shuffleDeck(deck);
     return dealCards(deck);

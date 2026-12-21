@@ -17,7 +17,7 @@ generatedIDs.add('0000')
 function generateID() {
   cleanThatShitUp();
 
-  let generatedID = '0001';
+  let generatedID = '0000';
   while(generatedIDs.has(generatedID))
     generatedID = generateRandom(ID_LENGTH);
 
@@ -43,8 +43,13 @@ function generateRandom(length) {
  * @returns {void}
  */
 function cleanThatShitUp() {[]
-  if(generatedIDs.length > 500)
-    generatedIDs.shift();
+  if(generatedIDs.size <= 500) {
+    return;
+  }
+
+  const retainedIDs = [...generatedIDs].slice(-250);
+  generatedIDs.clear();
+  retainedIDs.forEach((generatedID) => generatedIDs.add(generatedID));
 }
 
 module.exports = {

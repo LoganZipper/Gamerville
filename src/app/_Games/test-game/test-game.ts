@@ -9,14 +9,13 @@ import { DeckService } from '../../_Services/deck-service';
 import { AnimationStation } from '../../_Services/animation-station';
 import { PigeonDestination, PlayerType } from '../../enum';
 import { Hand } from '../../hand/hand';
-import { Scoreboard } from '../../scoreboard/scoreboard';
 import { GameService } from '../../_Services/game-service';
 import { LobbyService } from '../../_Services/lobby-service';
 import { debug } from 'console';
 
 @Component({
   selector: 'app-test-game',
-  imports: [CommonModule, BattlefieldComponent, Hand, Scoreboard],
+  imports: [CommonModule, BattlefieldComponent, Hand],
   templateUrl: './test-game.html',
   styleUrls: ['./test-game.scss']
 })
@@ -47,6 +46,7 @@ constructor(
 
   // Game State
   private pigeonKeeper: Subscription | null = null;
+  private gameInitPromise: Promise<void> | null = null;
 
   public gameReady: boolean = false;
 
@@ -57,33 +57,44 @@ constructor(
 
 
   ngOnInit() {
-    this.battleService.reset$.subscribe(() => this.initializeGame());
-    this.gameService.manPigeon$.subscribe((manPigeon) => {
-        if(manPigeon.isMan) {
-          this.povHand = this.gameService.getPlayerHand(this.lobbyService.getPovID());
-      
-          this.lobbyService.addOpponent('OPP1');
-          this.oppHand = this.gameService.getPlayerHand('OPP1');
-
-          console.log("Pov Hand: ", this.povHand);
-          console.log("Opp Hand: ", this.oppHand);
-
-          // this.battleService.sendHandToPlayer(new HandContainer(this.povHand.cards), PigeonDestination.POV)
-          // this.battleService.sendHandToPlayer(new HandContainer(this.oppHand.cards), PigeonDestination.Opponent)
-          console.log("Sent hands to players via BattleService.");
-          this.gameReady = true;
-          console.log(this.gameReady);
-        }
-    });
-    this.initializeGame();
+    debugger;
+    console.log("TestGameComponent initialized.");
+    this.battleService.reset$.subscribe(() => void this.initializeGame());
+    void this.initializeGame();
   }
 
   ngOnDestroy() {
     this.battleService.reset$.unsubscribe();
   }
 
-  private initializeGame() {
-    this.gameService.initTestGame();
+  private async initializeGame(): Promise<void> {
+    if (this.gameReady) {
+      return;
+    }
+
+    if (this.gameInitPromise) {
+      return this.gameInitPromise;
+    }
+
+    this.gameInitPromise = this.startGame();
+    return this.gameInitPromise.finally(() => {
+      this.gameInitPromise = null;
+    });
+  }
+
+  private async startGame(): Promise<void> {
+    const gameHands = await this.gameService.initTestGame();
+
+    this.povHand = gameHands.povHand;
+    this.lobbyService.addOpponent('OPP1');
+    this.oppHand = gameHands.oppHand;
+
+    console.log("Pov Hand: ", this.povHand);
+    console.log("Opp Hand: ", this.oppHand);
+
+    console.log("Sent hands to players via BattleService.");
+    this.gameReady = true;
+    console.log(this.gameReady);
   }
 
 

@@ -1,6 +1,6 @@
 // battlefield.ts
 import { Component } from '@angular/core';
-import { PlayingCard } from '../satchel';
+import { GenericCard } from '../satchel';
 import { CommonModule } from '@angular/common';
 import { BattleService } from '../_Services/battle-service';
 import { PigeonDestination } from '../enum';
@@ -18,7 +18,7 @@ export class BattlefieldComponent {
   //    │  Properties  │
   //    ╰──────────────╯
 
-  cards: PlayingCard[] = [];
+  cards: GenericCard[] = [];
 
   // private sub!: Subscription;
   private pigeonScout: any;
@@ -46,11 +46,11 @@ export class BattlefieldComponent {
   //    │  Core Methods  │
   //    ╰────────────────╯
 
-  public addCard(card: PlayingCard): void {
+  public addCard(card: GenericCard): void {
     this.cards.push(card);
   }
 
-  public returnCard(card: PlayingCard): void {
+  public returnCard(card: GenericCard): void {
     this.battleService.sendCardToPlayer(card);
     this.cards = this.cards.filter(c => c !== card);
   }

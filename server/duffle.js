@@ -1,4 +1,6 @@
 export const Suits = ['♡', '♢', '♧', '♤'];
+export const MonopolyDealSuits = ['Action', 'Property', 'Money', 'Rent'];
+export const MonopolyDealRanks = ['Brown', 'Light Blue', 'Pink', 'Orange', 'Red', 'Yellow', 'Green', 'Dark Blue', 'Railroad', 'Utility', 'Action', 'Money'];
 export const Ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 export const EuchreRanks = ['9', '10', 'J', 'Q', 'K', 'A'];
 export const SpitzerRanks = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];

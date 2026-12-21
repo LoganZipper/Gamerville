@@ -1,14 +1,14 @@
 // test-game.ts
 
 import { CommonModule } from '@angular/common';
-import { Component, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, QueryList, ViewChildren } from '@angular/core';
 import { Hand } from '../../hand/hand';
 import { BattlefieldComponent } from '../../battlefield/battlefield';
 import { BattleService } from '../../_Services/battle-service';
 import { DeckService } from '../../_Services/deck-service';
 import { AnimationStation } from '../../_Services/animation-station';
 import { Subscription } from 'rxjs';
-import { GameState, HandContainer, PlayingCard } from '../../satchel';
+import { GameState, GenericCard, HandContainer, PlayingCard } from '../../satchel';
 import { DeckType, Game, PigeonDestination, PlayerType } from '../../enum';
 import { CribbageScoreboard } from "../../cribbage-scoreboard/cribbage-scoreboard";
 import { Submit } from "../../utilities/submit/submit";
@@ -42,7 +42,7 @@ constructor(
   // Game State
   private fuze$!: Subscription;
   private turn$!: Subscription;
-  private pigeonKeeper: Subscription | null = null;
+  private gameInitPromise: Promise<void> | null = null;
 
   private gameState!: GameState;
 
@@ -51,11 +51,11 @@ constructor(
   public playerTurn: PlayerType = PlayerType.Opponent; // Ensure controls are locked
 
   // Player Entities
-  @ViewChild('povRef') povHand!: HandContainer;
-  @ViewChild('oppRef') oppHand!: HandContainer;
+  public povHand: HandContainer = new HandContainer();
+  public oppHand: HandContainer = new HandContainer();
 
-  public povPlayingCards: PlayingCard[] = [];
-  public oppPlayingCards: PlayingCard[] = [];
+  public povPlayingCards: GenericCard[] = [];
+  public oppPlayingCards: GenericCard[] = [];
 
 
   public povType: PlayerType = PlayerType.POV;
@@ -65,8 +65,9 @@ constructor(
 
   // Modal Testing Variables
   public isOpen: boolean = false;
-  public modalContent: string = "Testing content features";
-  public whoTheFckIAm: string = "POV";
+  private gameInitialized: boolean = false;
+  public modalContent: string = "Start/Resume Game";
+  public whoTheFckIAm: string = "fuck_you";
 
 
   // Battlefield Entities
@@ -82,40 +83,63 @@ constructor(
 
 
   ngOnInit() {
-    // this.
-    this.fuze$ = this.battleService.reset$.subscribe(() => this.initializeGame());
-     this.initializeGame();
+    this.fuze$ = this.battleService.reset$.subscribe(() => void this.initializeGame());
+    void this.initializeGame();
+  }
+
+  ngOnChanges() {
   }
 
   ngAfterViewInit() {
-    // TODO:
+    // TODO: Figure out what the fuck my high ass was thinking this was supposed to be used for
     this.turn$ = this.battleService.gamestate$.subscribe((gamestate) => this.gameState = gamestate);
     // this.pigeonKeeper = this.battleService.carrierPigeon$.subscribe((object) => this.povHand.cards.push(object.card));
   }
 
   ngOnDestroy() {
     this.fuze$.unsubscribe();
+    this.turn$.unsubscribe();
   }
 
-  private initializeGame() {
+  public gofuckme(): void {
+    void this.initializeGame();
+  }
+
+  public sendCards(): void {
+    console.log('Sending cards from Cribbage component...');
+    this.gameService.sendCards(this.battlefields.get(0)?.cards || []);
+  }
+
+  private async initializeGame(): Promise<void> {
+     if (this.gameInitPromise) {
+      return this.gameInitPromise;
+    }
+
+    this.gameInitPromise = this.startGame();
+    return this.gameInitPromise.finally(() => {
+      this.gameInitPromise = null;
+    });
+  }
+
+  private async startGame(): Promise<void> {
+    console.log("Initializing Cribbage Game...");
     // this.deckService.selectedDeck = DeckType.Standard; //Ensure full deck
     // const hands = this.deckService.prepareNewGame();
     // TODO: Backend determines who gets dealt first
     //          - also determined by type of game
-    this.gameService.initTestGame();
+    const gameHands = await this.gameService.initTestGame();
+    console.log('Game Hands received from GameService:', gameHands);
 
-    this.povHand = this.gameService.getPlayerHand((this.gameService.getPovID()));
-    this.oppHand = this.gameService.getPlayerHand('OPP1');
+    this.povHand = gameHands.povHand;
+    this.oppHand = gameHands.oppHand;
 
     this.povPlayingCards = this.povHand.cards;
     this.oppPlayingCards = this.oppHand.cards;
 
-    this.battleService.sendHandToPlayer(new HandContainer(this.povHand.cards), PigeonDestination.POV)
-    this.battleService.sendHandToPlayer(new HandContainer(this.oppHand.cards), PigeonDestination.Opponent)
-
     this.isOpen = true;
+    this.gameInitialized = true;
 
-    this.game();
+    // this.game();
   }
 
   private game(): void {
@@ -124,6 +148,7 @@ constructor(
       console.log(this.whoTheFckIAm);
       // wait for opponent if their turn
     });
+
   }
 
 
