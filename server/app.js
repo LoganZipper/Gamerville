@@ -10,7 +10,7 @@
 // Very basic
 const User = require('./functions/user');
 const Game = require('./functions/game');
-const MonopolyDeal = require('./functions/monoDeal')
+const MonopolyDeal = require('./functions/monoDeal');
 const express = require('express');
 const app = express();
 const http = require('http').Server(app);
@@ -57,11 +57,17 @@ io.on('connection', (socket) => {
   });
 
   socket.on('initMonoDealGame', (playerIDs) => {
-      console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
-      const gamedata = Array.from(MonopolyDeal.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand }))
-      
-      socket.emit('gameData', gamedata)
-    });
+    console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
+    const gamedata = Array.from(MonopolyDeal.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand }))
+    
+    socket.emit('gameData', gamedata)
+  });
+  socket.on('resumeMonoDealGame', (playerIDs) => {
+    console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
+    const gamedata = Array.from(MonopolyDeal.resumeExistingGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand }))
+    
+    socket.emit('gameData', gamedata)
+  });
 
   // Universal Draw Card Call
   // socket.on('drawCard', (playerID) => {
