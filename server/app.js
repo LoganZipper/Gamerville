@@ -61,9 +61,17 @@ io.on('connection', (socket) => {
       socket.emit('gameData', Array.from(Game.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand })));
   });
 
-  socket.on('initMonoDealGame', (playerIDs) => {
+   socket.on('initMonoDealGame', (playerIDs) => {
     console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
-    socket.emit('gamedata', MonopolyDeal.newTestGame(playerIDs))
+    const gamedata = Array.from(MonopolyDeal.newTestGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand }))
+    
+    socket.emit('gameData', gamedata)
+  });
+  socket.on('resumeMonoDealGame', (playerIDs) => {
+    console.log('DEBUG: initMonoDealGame called with playerIDs:', playerIDs);
+    const gamedata = Array.from(MonopolyDeal.resumeExistingGame(playerIDs).entries()).map(([id, hand]) => ({ id, hand }))
+    
+    socket.emit('gameData', gamedata)
   });
 
   // Universal Draw Card Call

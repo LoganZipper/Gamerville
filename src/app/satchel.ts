@@ -2,7 +2,7 @@
 //   ft. a deck of many things
 
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { Game, GameType, PigeonDestination } from "./enum";
+import { Game, GameType, PlayerType } from "./enum";
 
 
 //    ╭───────────────╮
@@ -171,10 +171,10 @@ export class CribbageGamestate extends GameState {
 
 export class Pigeon {
     card!: GenericCard;
-    destination!: PigeonDestination;
+    destination!: PlayerType;
     id?: number; // Optional ID for card tracking
 
-    constructor(card: GenericCard, destination: PigeonDestination, id?: number) {
+    constructor(card: GenericCard, destination: PlayerType, id?: number) {
         this.card = card;
         this.destination = destination;
         this.id = id;
@@ -183,9 +183,9 @@ export class Pigeon {
 
 export class UltraPigeon {
     cards!: GenericCard[];
-    destination!: PigeonDestination;
+    destination!: PlayerType;
 
-    constructor(cards: GenericCard[], destination: PigeonDestination) {
+    constructor(cards: GenericCard[], destination: PlayerType) {
         this.cards = cards;
         this.destination = destination;
     }

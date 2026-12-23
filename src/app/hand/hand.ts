@@ -2,7 +2,7 @@ import { GameType, PlayerType } from './../enum';
 import { BattleService } from '../_Services/battle-service';
 import { AnimationStation } from '../_Services/animation-station';
 import { Component, Input, SimpleChanges } from '@angular/core';
-import { PlayingCard, HandContainer, GenericCard } from '../satchel';
+import { HandContainer, GenericCard, Pigeon, UltraPigeon } from '../satchel';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Card } from "../card/card";
@@ -14,77 +14,54 @@ import { Card } from "../card/card";
   styleUrl: './hand.scss'
 })
 export class Hand {
-@Input() playerType: PlayerType = PlayerType.Opponent;
-@Input() gameHand!: HandContainer;
-@Input() gameType!: GameType;
+  @Input() playerType: PlayerType = PlayerType.Opponent;
+  @Input() gameHand!: HandContainer;
+  @Input() gameType!: GameType;
 
 
-//    ╭───────────────╮
-//    │  Data Fields  │
-//    ╰───────────────╯
+  //    ╭───────────────╮
+  //    │  Data Fields  │
+  //    ╰───────────────╯
 
-public pigeonMan: Subscription = new Subscription();
-public ui_hand: GenericCard[] = []; // The hand of cards to be displayed in the UI
+  public pigeonMan: Subscription = new Subscription();
+  public ui_hand: GenericCard[] = []; // The hand of cards to be displayed in the UI
+  public isSynced: boolean = false;
 
-public PlayerType = PlayerType;
+  public PlayerType = PlayerType;
 
 
-//    ╭────────────────╮
-//    │  Construction  │
-//    ╰────────────────╯
+  //    ╭────────────────╮
+  //    │  Construction  │
+  //    ╰────────────────╯
 
   constructor(
     private animationStation: AnimationStation,
     private battleService: BattleService,
-    ) {
-      
-    }
+  ) {}
 
-    /*
-
-    // TODO: Fix this fucking monstrosity
   ngOnInit() {
-  // test() {
-  
-    console.log("Hand component initialized for player type: ", this.playerType);
-    // this.syncHandFromInput();
-    const subscriptions = [
-      // First subscription: Gets the initial hand of cards
-      this.battleService.ultraPigeon$.subscribe((pigeon: UltraPigeon) => {
-      if (pigeon.destination.toString() == this.playerType) {
-        this.ui_hand = [...this.ui_hand, ...pigeon.cards];
-        console.log("Hand after receiving UltraPigeon: ", this.ui_hand);
+    // Get Starting Hand
+    this.battleService.ultraPigeon$.subscribe((pigeon: UltraPigeon) => {
+      console.log('ULTRA PIGEON INBOUND')
+      if(pigeon.destination == this.playerType) {
+        this.ui_hand = [...this.ui_hand].concat(...pigeon.cards);
       }
-      }),
-      // Second subscription: Gets cards returned from battlefield
-      this.battleService.carrierPigeon$.subscribe((pigeon: Pigeon) => {
-      if (pigeon.destination.toString() == this.playerType) {
-        this.ui_hand = [...this.ui_hand, pigeon.card];
-      }
+    })
+
+    // Receieve Cards from Battlefield
+    this.battleService.carrierPigeon$.subscribe((pigeon: Pigeon) => {
+      if(pigeon.destination == this.playerType)
+        this.ui_hand?.push(pigeon.card)
       })
-    ];
-
-    // subscriptions.forEach(sub => this.pigeonMan.add(sub));
   }
-    
-  */
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['gameHand']) {
-      this.syncHandFromInput();
-    }
-  }
+  // ngOnChanges(changes: SimpleChanges): void {
+  //   if (changes['gameHand']) {
+  //     this.syncHandFromInput();
+  //   }
+  // }
     
 
-//   ngOnChanges() {
-//   if (this.gameHand) {
-//     this.ui_hand = this.gameHand.cards.map(card => {
-//       const newCard = new Card(this.animationStation);
-//       newCard.gameCard = card;
-//       return newCard;
-//     });
-//   }
-// }
 
 
 //    ╭────────────────╮
@@ -114,8 +91,8 @@ public PlayerType = PlayerType;
 
     // Current Hand remove card
     // TODO: Use a service to remove the card from the hand
-    this.ui_hand = this.ui_hand.filter(c => c.id !== playingCard.id);
-    this.gameHand.cards = this.gameHand.cards.filter(card => card.id !== playingCard.id);
+    this.ui_hand = this.ui_hand?.filter(c => c.id !== playingCard.id);
+    // this.gameHand.cards = this.gameHand.cards.filter(card => card.id !== playingCard.id);
   }
 
   private syncHandFromInput(): void {

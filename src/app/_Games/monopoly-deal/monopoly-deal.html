@@ -1,11 +1,27 @@
-
-     
+   
 <div class="monopoly-deal">
-    <div id="pov">
-        <app-hand
-        #povRef
-        [playerType]="povType"
-        [gameHand]="povHand"
-        [gameType]="gameType"></app-hand>
-    </div>
+  <div id="opponent">
+    <app-hand
+      #oppRef
+      [playerType]="oppType"
+      [gameType]="gameType">
+    </app-hand>
+  </div>
+
+  <div id="player">
+    <app-battlefield></app-battlefield>
+    <app-hand
+      #povRef
+      [playerType]="povType"
+      [gameType]="gameType">
+    </app-hand>
+  </div>
 </div>
+
+
+
+  <app-modal [isOpen]="isOpen" [content]="modalContent" (click)="gofuckme()">
+  </app-modal>
+
+  <app-modal [isOpen]="isOpen" [content]="whoTheFckIAm" (click)="sendCards()">
+  </app-modal>

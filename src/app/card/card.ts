@@ -40,8 +40,8 @@ export class Card {
   }
 
   ngOnInit() {
-    console.log("Card component initialized with card: ", this.gameCard);
-    console.log("Card component initialized with game type: ", this.gameType);
+    // console.log("Card component initialized with card: ", this.gameCard);
+    // console.log("Card component initialized with game type: ", this.gameType);
   }
 
 

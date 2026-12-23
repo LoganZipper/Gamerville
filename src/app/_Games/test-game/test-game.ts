@@ -4,14 +4,12 @@ import { Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/
 import { HandContainer, PlayingCard } from '../../satchel';
 import { BattlefieldComponent } from "../../battlefield/battlefield";
 import { BattleService } from '../../_Services/battle-service';
-import { Observable, of, Subscription } from 'rxjs';
-import { DeckService } from '../../_Services/deck-service';
+import { Subscription } from 'rxjs';
 import { AnimationStation } from '../../_Services/animation-station';
-import { PigeonDestination, PlayerType } from '../../enum';
+import { PlayerType } from '../../enum';
 import { Hand } from '../../hand/hand';
 import { GameService } from '../../_Services/game-service';
 import { LobbyService } from '../../_Services/lobby-service';
-import { debug } from 'console';
 
 @Component({
   selector: 'app-test-game',
@@ -23,7 +21,6 @@ export class TestGameComponent implements OnInit {
 
 constructor(
   private battleService: BattleService,
-  private deckService: DeckService,
   private animationStation: AnimationStation,
   private lobbyService: LobbyService,
   private gameService: GameService,) {}

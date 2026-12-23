@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { GenericCard } from '../satchel';
 import { CommonModule } from '@angular/common';
 import { BattleService } from '../_Services/battle-service';
-import { PigeonDestination } from '../enum';
+import { PlayerType } from '../enum';
 import { THIS_IS_A_COMMENT } from '../satchel';
 
 @Component({
@@ -31,7 +31,7 @@ export class BattlefieldComponent {
 
   ngOnInit() {
     this.pigeonScout = this.battleService.carrierPigeon$.subscribe((pigeon) => {
-      if (pigeon.destination === PigeonDestination.Battlefield) {
+      if (pigeon.destination === PlayerType.Battlefield) {
         this.addCard(pigeon.card);
       }
     });

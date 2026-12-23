@@ -1,8 +1,10 @@
 <div class="battlefield">
-    <div *ngFor="let card of cards" class="card" (click)="returnCard(card)">
-        <h2 class="suit">{{ card.suit }}</h2>
-        <h2 class="rank">{{ card.rank }}</h2>
-    </div>
+    @for(card of cards; track card) {
+        <div class="card" (click)="returnCard(card)">
+            <h2 class="suit">{{ card.suit }}</h2>
+            <h2 class="rank">{{ card.rank }}</h2>
+        </div>
+    }
 </div>
 
 <div *ngIf="THIS_IS_A_COMMENT">

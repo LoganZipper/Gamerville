@@ -20,15 +20,10 @@ export enum CardAction {
     Custom = 'custom' // For game-specific actions that don't fit the standard ones || Implement with [PLACEHOLDER] custom class
 }
 
-export enum PigeonDestination {
-    POV = 'pov',
-    Opponent = 'opponent',
-    Battlefield = 'battlefield'
-}
-
 export enum PlayerType {
   POV = 'pov',
   Opponent = 'opponent',
+  Battlefield = 'battlefield'
 }
 
 

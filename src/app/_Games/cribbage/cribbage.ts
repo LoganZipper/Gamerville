@@ -5,11 +5,10 @@ import { Component, QueryList, ViewChildren } from '@angular/core';
 import { Hand } from '../../hand/hand';
 import { BattlefieldComponent } from '../../battlefield/battlefield';
 import { BattleService } from '../../_Services/battle-service';
-import { DeckService } from '../../_Services/deck-service';
 import { AnimationStation } from '../../_Services/animation-station';
 import { Subscription } from 'rxjs';
-import { GameState, GenericCard, HandContainer, PlayingCard } from '../../satchel';
-import { DeckType, Game, PigeonDestination, PlayerType } from '../../enum';
+import { GameState, PlayingCard } from '../../satchel';
+import { GameType, PlayerType } from '../../enum';
 import { CribbageScoreboard } from "../../cribbage-scoreboard/cribbage-scoreboard";
 import { Submit } from "../../utilities/submit/submit";
 import { Modal } from '../../utilities/modal/modal';
@@ -29,7 +28,6 @@ export class Cribbage {
 
 constructor(
   private battleService: BattleService,
-  private deckService: DeckService,
   private animationStation: AnimationStation,
   private gameService: GameService) {
 
@@ -50,18 +48,10 @@ constructor(
   public commonDeck: PlayingCard[] = [];
   public playerTurn: PlayerType = PlayerType.Opponent; // Ensure controls are locked
 
-  // Player Entities
-  public povHand: HandContainer = new HandContainer();
-  public oppHand: HandContainer = new HandContainer();
-
-  public povPlayingCards: GenericCard[] = [];
-  public oppPlayingCards: GenericCard[] = [];
-
-
   public povType: PlayerType = PlayerType.POV;
   public oppType: PlayerType = PlayerType.Opponent;
 
-  public fuckThisBullshit: Game = Game.Cribbage;
+  public gameType: GameType = GameType.Standard;
 
   // Modal Testing Variables
   public isOpen: boolean = false;
@@ -122,6 +112,10 @@ constructor(
   }
 
   private async startGame(): Promise<void> {
+    if(this.gameInitialized) {
+      return;
+    }
+
     console.log("Initializing Cribbage Game...");
     // this.deckService.selectedDeck = DeckType.Standard; //Ensure full deck
     // const hands = this.deckService.prepareNewGame();
@@ -130,11 +124,8 @@ constructor(
     const gameHands = await this.gameService.initTestGame();
     console.log('Game Hands received from GameService:', gameHands);
 
-    this.povHand = gameHands.povHand;
-    this.oppHand = gameHands.oppHand;
-
-    this.povPlayingCards = this.povHand.cards;
-    this.oppPlayingCards = this.oppHand.cards;
+    this.battleService.sendHandToPlayer(gameHands.povHand, PlayerType.POV);
+    this.battleService.sendHandToPlayer(gameHands.oppHand, PlayerType.Opponent);
 
     this.isOpen = true;
     this.gameInitialized = true;
