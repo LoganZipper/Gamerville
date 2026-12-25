@@ -24,7 +24,6 @@ newTestGame = function(playerIDs) {
 }
 
 resumeExistingGame = function(playerIDs) {
-    const mappedHands = new Map();
     playerIDs.forEach(id => {
         const existingHand = Hands.find(hand => hand.id === id);
         if (existingHand) {

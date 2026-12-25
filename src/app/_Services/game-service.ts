@@ -62,7 +62,7 @@ export class GameService {
     this.currentGame = Game.MonoDeal;
     this.gameInProgress = true;
     this.gamePigeon$.next(new GamePigeon(Game.MonoDeal));
-    this.playerIDs = [this.uid, 'OPP2'];
+    this.playerIDs = [this.uid, 'OPP1'];
 
     this.initTestGamePromise = new Promise((resolve) => {
       this.socket.once(_GAME_DATA_, (data: any) => {
